@@ -1,18 +1,18 @@
 def getfasta(filename: str, choosen_gene: str) -> dict[str, str]:
     """
-    Lis un fichier fasta et créer un dictionnaire avec :
-    - Pour clés : les noms des gènes
-    - Pour valeur : la séquence liée
+    Read a FASTA file and create a dictionary with:
+    - Keys: the gene names
+    - Values: the corresponding sequences
 
-    En utilisant with open() le fichier lu est fermé automatiquement après le with.
+    When using `with open()`, the file being read is automatically closed after the `with` statement.
 
 
     Args: 
-        filename (str): Le nom du fichier à ouvrir incluant le .fasta
-        choosen_gene (str) : Le gene que l'utilisateur veut analyser
+        filename (str): The name of the file to open, including the .fasta extension
+        choosen_gene (str): The gene the user wants to analyze
 
     Returns:
-        dna (dict): Le dictionnaire obtenu
+        dna (dict): The resulting dictionary
 
     Example:
         >>> fasta_dict = "exemple.fasta"

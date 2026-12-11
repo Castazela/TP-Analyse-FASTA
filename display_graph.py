@@ -4,25 +4,25 @@ import matplotlib as mpl
 from matplotlib import colormaps
 
 
-def display_graph(fasta_dict: dict[str, str], alignement: list[tuple]):
+def display_graph(fasta_dict: dict[str, str], alignment: list[tuple]):
     """
-    Permet d'afficher le graphique des distances d'un fichiers .fasta\n
-    Dans le dosssier Graph-heatmap-images :\n
-    - Graph_fast-test.png correspond au graphique obtenu avec le fichier "test.fasta".
-    - Graph_fasta-ommbis_gene-TSPAN6.png correspond au graphique obtenu avec le fichier "ommbis.fasta" pour le gène TSPAN6
-    - Graph_fasta-ommbis_gene-SCYL3.png correspond au graphique obtenu avec le fichier "ommbis.fasta" pour le gène SCYL3
+Displays a graph of the distances in a .fasta file\n
+    In the Graph-heatmap-images folder:\n
+    - Graph_fast-test.png corresponds to the graph generated from the “test.fasta” file.
+    - Graph_fasta-ommbis_gene-TSPAN6.png corresponds to the graph generated from the “ommbis.fasta” file for the TSPAN6 gene
+    - Graph_fasta-ommbis_gene-SCYL3.png corresponds to the graph generated from the “ommbis.fasta” file for the SCYL3 gene
 
     Args:
-        fasta_dict (dict[str, str]): Les séquences fasta obtenues après la lecture du fichier (cf getfasta.py).
-        alignement (list[tuple]) : le résultat de l'alignement des séquences (cf alignement_sequence.py).
+        fasta_dict (dict[str, str]): The FASTA sequences obtained after reading the file (see getfasta.py).
+        alignment (list[tuple]): The result of aligning the sequences (see alignment_sequence.py).
 
     Returns:
-        NA : Affiche le graphique directement
+        NA: Displays the graph directly
     """
     # Create graph
     graph = nx.Graph()
     graph.add_nodes_from(fasta_dict.keys())
-    for aTuple in alignement:
+    for aTuple in alignment:
         if aTuple[2] > 400:
             graph.add_edge(aTuple[0], aTuple[1], score=aTuple[2])
 
@@ -57,7 +57,7 @@ def display_graph(fasta_dict: dict[str, str], alignement: list[tuple]):
     # Légende
     ax = plt.gca()
     plt.colorbar(edges, ax=ax).ax.set_title(  # type: ignore --> ignore le type de edges
-        "Score d’alignement")
+        "Score d’alignment")
 
     # Afficher le graph
     plt.show()

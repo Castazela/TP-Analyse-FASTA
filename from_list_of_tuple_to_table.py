@@ -13,13 +13,13 @@ def display_table(list_of_tuples: list[tuple]) -> str:
         >>> display_table = (list_of_tuples)
 
         ---------------------------------
-        organismse 1 | Organime 2 | Score
+        Organism 1 | Organism 2 | Score
         ------------+-------------+------
         Macropus    | Macaca      | 495.0
         Macropus    | Erinaceus   | 433.0
     """
 
-    entete = "organismse 1 | Organime 2 | Score"
+    entete = "Organism 1 | Organism 2 | Score"
     table = ["---------------------------------",
              entete, "------------+-------------+------"]
 
