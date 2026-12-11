@@ -13,8 +13,13 @@ from matplotlib import colormaps
 
 def make_correlation_table(alignement: list[tuple]):
     """
-    Covertion de la liste de tuple en tableau de correlation : https://stackoverflow.com/questions/64083304/converting-a-list-of-tuples-into-a-correlation-matrix-using-pandas-or-otherwise
+    Coversion de la liste de tuple en tableau de correlation : https://stackoverflow.com/questions/64083304/converting-a-list-of-tuples-into-a-correlation-matrix-using-pandas-or-otherwise
 
+    Args :
+        alignement (list[tuple]) : liste de tuples obtenue après l'alignement de séquences génomiques
+
+    Returns :
+        data_frame (DataFrame) : un tableau de correlation avec les organismes nom des organismes en nom de colonnes et de lignes.
     """
     organisms = []
     for org1, org2, _ in alignement:
@@ -34,9 +39,21 @@ def make_correlation_table(alignement: list[tuple]):
     return data_frame
 
 
+# Création de la heatmap : https://www.geeksforgeeks.org/python/how-to-create-a-seaborn-correlation-heatmap-in-python/
 def display_correlation_heatmap(data_frame):
     """
-    # Création de la heatmap : https://www.geeksforgeeks.org/python/how-to-create-a-seaborn-correlation-heatmap-in-python/
+    Permet d'afficher une matrice de correlation des scores obtenus après alignements de séquences présentent dans un fichier .fasta\n
+        Dans le dosssier Graph-heatmap-images :\n
+        - Corr-heatmap_fasta-test correspond à la heatmap obtenue avec le fichier "test.fasta".
+        - Corr-heatmap_fasta-ommbis_gene-TSPAN6.png correspond à la heatmap obtenue avec le fichier "ommbis.fasta" pour le gène TSPAN6
+        - Graph_fasta-ommbis_gene-SCYL3.png correspond à la heatmap obtenue avec le fichier "ommbis.fasta" pour le gène SCYL3
+
+        Args:
+            fasta_dict (dict[str, str]): Les séquences fasta obtenues après la lecture du fichier (cf getfasta.py).
+            alignement (list[tuple]) : le résultat de l'alignement des séquences (cf alignement_sequence.py).
+
+        Returns:
+            NA : Affiche le graphique directement
     """
     # co_mtx = data_frame.corr(numeric_only=True)
 

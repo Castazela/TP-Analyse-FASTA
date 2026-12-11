@@ -7,7 +7,7 @@ from matplotlib import colormaps
 def display_graph(fasta_dict: dict[str, str], alignement: list[tuple]):
     """
     Permet d'afficher le graphique des distances d'un fichiers .fasta\n
-    Dans le dosssier :\n
+    Dans le dosssier Graph-heatmap-images :\n
     - Graph_fast-test.png correspond au graphique obtenu avec le fichier "test.fasta".
     - Graph_fasta-ommbis_gene-TSPAN6.png correspond au graphique obtenu avec le fichier "ommbis.fasta" pour le gène TSPAN6
     - Graph_fasta-ommbis_gene-SCYL3.png correspond au graphique obtenu avec le fichier "ommbis.fasta" pour le gène SCYL3
